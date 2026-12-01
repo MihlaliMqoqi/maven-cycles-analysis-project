@@ -1,0 +1,312 @@
+table 'Maven Cycles Sales'
+	lineageTag: cf3ab3ed-a07d-451a-9ca7-8baee169dc4a
+
+	measure 'Total Orders' = DISTINCTCOUNT('Maven Cycles Sales'[Invoice_ID])
+		formatString: 0
+		lineageTag: 4299c15f-f9ad-461d-9c15-7430615a7b99
+
+	measure 'Sum of Quantity_Sold YTD' =
+			
+			TOTALYTD(
+				SUM('Maven Cycles Sales'[Quantity_Sold]),
+				'Maven Cycles Calendar'[Date]
+			)
+		formatString: 0
+		lineageTag: 6835291c-e1bd-40e7-a620-16f3414fe4f5
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "YearToDate"
+				}
+
+		changedProperty = FormatString
+
+	measure 'Sum of quantity sold' = SUM('Maven Cycles Sales'[Quantity_Sold])
+		formatString: #,0
+		lineageTag: a45874b3-57b8-4d83-8549-f55af958dec9
+
+	measure 'Total Cost' =
+			
+			SUMX('Maven Cycles Sales',
+			'Maven Cycles Sales'[Quantity_Sold]*
+			RELATED('Maven Cycles Products'[Unit Cost])
+			)
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 5ae828e4-9d68-476f-ac8e-6644f2cc7f79
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Calendar","TableItemName":"Date (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	measure 'Total Revenue' = ```
+			
+			SUMX(
+			    'Maven Cycles Sales',
+			    'Maven Cycles Sales'[Quantity_Sold]*
+			    RELATED(
+			        'Maven Cycles Products'[Unit Price])
+			)
+			
+			```
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: e96cffda-84f4-462d-a5a3-35cc96e236a8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	measure Profit = [Total Revenue] - [Total Cost]
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: fc6ba1f5-8d35-465c-9c70-00cf03ae1d35
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	measure 'Profit Margin' =
+			
+			DIVIDE(
+			    [Total Revenue] - [Total Cost],
+			    [Total Revenue],
+			    "N/A"
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a4a9c55e-8ba1-4858-b7d8-3d00a9fedb22
+
+	measure 'Australian Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    'Maven Cycles Regions'[Country] = "Australia"
+			    )
+		formatString: 0
+		lineageTag: 368d4bad-558a-4a59-a233-4df53a6a7649
+
+	measure 'Quantity sold (Stock Date)' =
+			
+			CALCULATE(
+			    [Sum of quantity sold],
+			    USERELATIONSHIP('Maven Cycles Sales'[Stock_ Date],
+			    'Maven Cycles Calendar'[Date]
+			    ))
+		formatString: 0
+		lineageTag: 8150e8a1-ac86-454e-9a29-4f24f765675f
+
+	measure 'ALL Profiit' =
+			
+			CALCULATE(
+			    [Profit],
+			    ALL(
+			        'Maven Cycles Sales'
+			    )
+			)
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 76e536f7-561f-405e-9f28-72b4310f7f57
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	measure '% Of ALL Profit' =
+			
+			DIVIDE(
+			    [Profit],
+			    [ALL Profiit]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0470c249-a06a-49c5-9bd5-5cc07e9c3303
+
+	measure 'Mid Price Revenue' =
+			
+			SUMX(
+			    FILTER(
+			        'Maven Cycles Products',
+			        'Maven Cycles Products'[Price Range] = "Mid"
+			    ),
+			    [Total Revenue]
+			  )
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: ad0597d3-2988-4366-a6f9-4b820412d669
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	measure 'Last Month Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(
+			        'Maven Cycles Calendar'[Date],
+			        -1,
+			        MONTH)
+			)
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 0ba42ca4-bf14-4f2a-9e17-271e9a6be601
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	measure 'Last Month Profit' =
+			
+			CALCULATE(
+			    [Profit],
+			    DATEADD(
+			        'Maven Cycles Calendar'[Date],
+			        -1,
+			        MONTH
+			        )
+			)
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: ca6cf98b-b5f0-4a24-b758-61de598e6608
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	measure 'Last Month Profit Margin' =
+			
+			CALCULATE(
+			    [Profit Margin],
+			    DATEADD(
+			        'Maven Cycles Calendar'[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c8edb653-fa4f-4cd0-9a82-cd239ec6dd15
+
+	measure 'Today''s date' = NOW()
+		formatString: General Date
+		lineageTag: bbd7f8f4-cee2-472c-b769-06cdb8c859d4
+
+	column Transaction_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fe2b2b3d-a476-455c-bebb-b5c53e6569db
+		summarizeBy: none
+		sourceColumn: Transaction_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock_ Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2af27e96-e915-4a40-ab09-51104e110fc5
+		summarizeBy: none
+		sourceColumn: Stock_ Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Invoice_ID
+		dataType: string
+		lineageTag: b706a486-7b47-4b7b-a08a-3dc05eff182b
+		summarizeBy: none
+		sourceColumn: Invoice_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Group_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dc22a58-75a3-4dc9-b125-2b0fc8a3919a
+		summarizeBy: none
+		sourceColumn: Age_Group_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Gender_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 68c300db-2c0f-4406-9b51-cf6d3e1a62d3
+		summarizeBy: none
+		sourceColumn: Customer_Gender_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d1e380a-b840-418c-9c7c-8edd4dbc9d8f
+		summarizeBy: none
+		sourceColumn: Region_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2574dd5b-0d60-43c9-9d1d-0c10c4a60df8
+		summarizeBy: none
+		sourceColumn: Product_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity_Sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae79815-1ef0-4b49-a7ee-540a0baae667
+		summarizeBy: sum
+		sourceColumn: Quantity_Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Calendar","TableItemName":"Date (clusters)","ObjectType":4},"LinkType":"UsedInGroup"},{"LinkTarget":{"TableName":"Maven Cycles Sales","TableItemName":"Quantity_Sold (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Quantity_Sold (bins)' =
+			VAR __Count = 5
+			
+			VAR __Min = MIN('Maven Cycles Sales'[Quantity_Sold])
+			
+			VAR __Max = MAX('Maven Cycles Sales'[Quantity_Sold])
+			
+			VAR __Difference = (__Max - __Min)
+			
+			VAR __Size = IF(__Difference > 0, __Difference / __Count, 1)
+			
+			VAR __BinNumber = INT(('Maven Cycles Sales'[Quantity_Sold] - __Min) / __Size)
+			
+			RETURN
+				IF(
+					ISBLANK('Maven Cycles Sales'[Quantity_Sold]),
+					BLANK(),
+					__Min + (MIN(__BinNumber, __Count - 1) * __Size)
+				)
+		lineageTag: ba4a2723-f911-4223-8531-5698636f98c3
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Maven Cycles Sales"
+				          }
+				        },
+				        "Property": "Quantity_Sold"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"m","Entity":"Maven Cycles Sales"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Quantity_Sold"}}],"BinItem":{"Expression":{"Member":{"Expression":{"Discretize":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Quantity_Sold"}},"Count":5}},"Member":"Min"}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Maven Cycles Sales' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(#"Maven Cycles Production Database"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Transaction_Date", type date}, {"Stock_ Date", type date}, {"Invoice_ID", type text}, {"Age_Group_Key", Int64.Type}, {"Customer_Gender_Key", Int64.Type}, {"Region_Key", Int64.Type}, {"Product_Key", Int64.Type}, {"Quantity_Sold", Int64.Type}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type",{"Transaction_Date", "Product_Key", "Stock_ Date", "Invoice_ID", "Age_Group_Key", "Customer_Gender_Key", "Region_Key", "Quantity_Sold"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Reordered Columns",{{"Transaction_Date", type datetime}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each [Transaction_Date] >= RangeStart and [Transaction_Date] < RangeEnd)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Calendar","TableItemName":"Date (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
+

@@ -1,0 +1,35 @@
+table 'Maven Cycles Gender'
+	lineageTag: 00436ed8-ba53-48b7-954f-1d4825558bbb
+
+	column 'Gender Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: a43f7055-174d-45e8-a3a8-130f20d87c30
+		summarizeBy: none
+		sourceColumn: Gender Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Gender'
+		dataType: string
+		lineageTag: 04555628-9e5f-41e1-8159-c493e0e89ccc
+		summarizeBy: none
+		sourceColumn: Customer Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Maven Cycles Gender' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mmqoqi\OneDrive - Securities & Trading Technology\Documents\Udemy 2\PREP\Maven+Cycles_Raw+Data+Files\Raw Data Files\Maven Cycles Gender.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"GenderKey", Int64.Type}, {"CustomerGender", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"GenderKey", "Gender Key"}, {"CustomerGender", "Customer Gender"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ed0f80d1409328279962",
+  "position": {
+    "x": 558.85287216476922,
+    "y": 17.797862170852525,
+    "z": 1000,
+    "height": 140.60311114973493,
+    "width": 387.99339532458504,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Maven Cycles Product Categories"
+                    }
+                  },
+                  "Property": "Product Category"
+                }
+              },
+              "queryRef": "Maven Cycles Product Categories.Product Category",
+              "nativeQueryRef": "Product Category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Maven Cycles Sales"
+                    }
+                  },
+                  "Property": "Profit"
+                }
+              },
+              "queryRef": "Maven Cycles Sales.Profit",
+              "nativeQueryRef": "Profit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Maven Cycles Sales"
+                    }
+                  },
+                  "Property": "% Of ALL Profit"
+                }
+              },
+              "queryRef": "Maven Cycles Sales.% Of ALL Profit",
+              "nativeQueryRef": "% Of ALL Profit"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Maven Cycles Product Categories"
+                  }
+                },
+                "Property": "Product Category"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,7 @@
+role 'Dynamic RLS Example'
+	modelPermission: read
+
+	tablePermission 'Maven Cycles Regions' = [Email Address] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = da0321ba114e415fb0b153659657a585
+

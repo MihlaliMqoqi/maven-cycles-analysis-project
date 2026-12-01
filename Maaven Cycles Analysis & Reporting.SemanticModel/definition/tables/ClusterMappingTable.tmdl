@@ -1,0 +1,61 @@
+table ClusterMappingTable
+	isHidden
+	isPrivate
+	lineageTag: 3ec8b3d5-be45-4460-848a-e5387c0e06c3
+
+	column Date
+		formatString: General Date
+		lineageTag: e5f703aa-78db-4657-8de9-96c095dd8dce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Calendar","TableItemName":"Date (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column ClusterId
+		formatString: 0
+		lineageTag: eda376af-459c-4964-892c-732c189b8b33
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [ClusterId]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Calendar","TableItemName":"Date (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	partition ClusterMappingTable = calculated
+		mode: import
+		source = ```
+				VAR __DS0Core = 
+					SUMMARIZECOLUMNS(
+						'Maven Cycles Calendar'[Date],
+						"Total_Cost", 'Maven Cycles Sales'[Total Cost],
+						"SumQuantity_Sold", CALCULATE(SUM('Maven Cycles Sales'[Quantity_Sold]))
+					)
+				
+				VAR __DataTransformT0 = 
+					KMeansClustering(
+						SELECTCOLUMNS(
+							__DS0Core,
+							"Date", 'Maven Cycles Calendar'[Date],
+							"Total_Cost", [Total_Cost],
+							"SumQuantity_Sold", [SumQuantity_Sold]
+						),
+						{("[Total_Cost]", "Attribute"),
+							("[SumQuantity_Sold]", "Attribute"),
+							("[Date]", "Item")},
+						{("[Date]", BLANK()),
+							("ClusterId", "ClusterId")},
+						-1
+					)
+				
+				RETURN __DataTransformT0
+				```
+			retainDataTillForceCalculate
+
+	annotation ClusterMappingTable = true
+
+	annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Calendar","TableItemName":"Date (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
+

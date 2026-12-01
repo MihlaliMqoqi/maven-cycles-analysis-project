@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["JSON Customer Example","Maven Cycles Sales","Maven Cycles Production Database","Maven Cycles Products","Maven Cycles Calendar","Pivot Demo","Maven Cycles Age Group","Maven Cycles Gender","Maven Cycles Product Categories","Maven Cycles Product Subcategories","Maven Cycles Regions","RangeStart","RangeEnd"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'JSON Customer Example'
+ref table 'Maven Cycles Sales'
+ref table 'Maven Cycles Products'
+ref table 'Maven Cycles Calendar'
+ref table 'Pivot Demo'
+ref table 'Maven Cycles Age Group'
+ref table 'Maven Cycles Gender'
+ref table 'Maven Cycles Product Categories'
+ref table 'Maven Cycles Product Subcategories'
+ref table 'Maven Cycles Regions'
+ref table 'Top 10 Products'
+ref table ClusterMappingTable
+ref table 'Product 231'
+ref table DateTableTemplate_618d9a2e-eacf-4839-a75a-263dd79ff58b
+ref table LocalDateTable_e17bdeb2-ce11-4c66-8ad6-e9c96e4f0dd1
+ref table LocalDateTable_98017074-77f2-4e3b-bb2e-181be4422eb3
+
+ref role 'Accessories Mngr.'
+ref role 'Dynamic RLS Example'
+
+ref cultureInfo en-US
+

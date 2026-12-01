@@ -1,0 +1,21 @@
+expression 'Maven Cycles Production Database' = "C:\Users\mmqoqi\OneDrive - Securities & Trading Technology\Documents\Udemy 2\PREP\Maven+Cycles_Raw+Data+Files\Raw Data Files\Maven Cycles Sales.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 35d1ba5e-e86f-4adc-82ef-b9d6e4c1fee6
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression RangeStart = #datetime(2015, 1, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: 306b51ca-fbd3-4622-9e64-423dd112e2ff
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = DateTime
+
+expression RangeEnd = #datetime(2020, 7, 31, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: fefc3821-9f8d-4b9a-8dab-948776a9a9c7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = DateTime
+

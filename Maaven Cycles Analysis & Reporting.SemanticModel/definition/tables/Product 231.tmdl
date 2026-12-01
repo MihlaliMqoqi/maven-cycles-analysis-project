@@ -1,0 +1,104 @@
+table 'Product 231'
+	lineageTag: 4d33b1aa-30a1-4b48-93c1-d8fdadb564c0
+
+	column Transaction_Date
+		formatString: General Date
+		lineageTag: e29b1b7a-4f83-4263-80fa-a2c1c8c1f72d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Transaction_Date]
+
+		variation Variation
+			isDefault
+			relationship: 785a8eb6-4925-4ece-9de5-d8d5ccbea1d1
+			defaultHierarchy: LocalDateTable_e17bdeb2-ce11-4c66-8ad6-e9c96e4f0dd1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock_ Date'
+		formatString: General Date
+		lineageTag: e1048a4f-8716-4fd3-bc85-f5cd7695ab5d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Stock_ Date]
+
+		variation Variation
+			isDefault
+			relationship: a9337ff6-932b-48cf-8a66-9286ac82fb3c
+			defaultHierarchy: LocalDateTable_98017074-77f2-4e3b-bb2e-181be4422eb3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Invoice_ID
+		lineageTag: 3aa57789-1ffd-4904-a70a-11ab05161ec6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Invoice_ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Group_Key
+		formatString: 0
+		lineageTag: f44bc533-c2b3-444c-a24c-522c939fb3cf
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Age_Group_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Gender_Key
+		formatString: 0
+		lineageTag: 2877cd9d-a549-4b3f-91d1-55a32ed33c91
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Customer_Gender_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region_Key
+		formatString: 0
+		lineageTag: a3b0a30e-1b56-4f3e-a72d-3f44c3d4440c
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Region_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Key
+		formatString: 0
+		lineageTag: 57023470-d98a-4f41-86b3-603f34fa5011
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Product_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity_Sold
+		formatString: 0
+		lineageTag: 94f4e708-52ba-41f5-be4f-2e6ec414833d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Quantity_Sold]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity_Sold (bins)'
+		lineageTag: aeffb404-85c6-4bd6-b515-ef0e2537df3a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Maven Cycles Sales[Quantity_Sold (bins)]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Product 231' = calculated
+		mode: import
+		source =
+				FILTER(
+				    'Maven Cycles Sales',
+				    'Maven Cycles Sales'[Product_Key] = 231
+				)
+
+	annotation PBI_Id = ccb325677cbc4958acced2f171386363
+

@@ -1,0 +1,37 @@
+table 'Top 10 Products'
+	lineageTag: b028f83f-dac0-4be6-bbbf-9cd674b71a37
+
+	column 'Product New'
+		lineageTag: 4c024ad8-24ba-4ec7-bba0-5414ee7e20d4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Maven Cycles Products[Product New]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Sold'
+		formatString: #,0
+		lineageTag: 0ce0a817-0160-4513-95c9-af784285cc8b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Quantity Sold]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Top 10 Products' = calculated
+		mode: import
+		source =
+				
+				TOPN(
+				    10,
+				    SUMMARIZE(
+				        'Maven Cycles Products',
+				        'Maven Cycles Products'[Product New],
+				        "Quantity Sold",
+				        [Sum of quantity sold]
+				    ),
+				    [Quantity Sold],
+				    DESC)
+
+	annotation PBI_Id = 71ebc94608014518b6d4a4e9b952051f
+

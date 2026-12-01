@@ -1,0 +1,43 @@
+relationship ffb1a1dc-e852-1a29-85ec-445250a8905e
+	fromColumn: 'Maven Cycles Sales'.Product_Key
+	toColumn: 'Maven Cycles Products'.'Product Key'
+
+relationship 127e6fbd-27bb-1de9-19fb-6e57ff3d3084
+	fromColumn: 'Maven Cycles Sales'.Age_Group_Key
+	toColumn: 'Maven Cycles Age Group'.'Age Group Key'
+
+relationship 1a20198f-dd81-382f-47c0-1a83d2cde16e
+	fromColumn: 'Maven Cycles Sales'.Customer_Gender_Key
+	toColumn: 'Maven Cycles Gender'.'Gender Key'
+
+relationship 88746756-c3c2-f500-70d1-c93f4c19026b
+	fromColumn: 'Maven Cycles Sales'.Transaction_Date
+	toColumn: 'Maven Cycles Calendar'.Date
+
+relationship 5a2207b1-207a-8ea1-d823-17d91c5c3345
+	fromColumn: 'Maven Cycles Sales'.Region_Key
+	toColumn: 'Maven Cycles Regions'.'Sales Territory Key'
+
+relationship ac6d0734-8dce-382a-2574-72fdc15d803c
+	isActive: false
+	fromColumn: 'Maven Cycles Sales'.'Stock_ Date'
+	toColumn: 'Maven Cycles Calendar'.Date
+
+relationship 05629f24-9e94-fa2b-2448-1758232c87ef
+	fromColumn: 'Maven Cycles Products'.'Product Subcategory Key'
+	toColumn: 'Maven Cycles Product Subcategories'.'Product Subcategory Key'
+
+relationship fd0f9a58-7392-7b86-2626-62d691b0bd12
+	fromColumn: 'Maven Cycles Product Subcategories'.'Product Category Key'
+	toColumn: 'Maven Cycles Product Categories'.'Product Category Key'
+
+relationship 785a8eb6-4925-4ece-9de5-d8d5ccbea1d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Product 231'.Transaction_Date
+	toColumn: LocalDateTable_e17bdeb2-ce11-4c66-8ad6-e9c96e4f0dd1.Date
+
+relationship a9337ff6-932b-48cf-8a66-9286ac82fb3c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Product 231'.'Stock_ Date'
+	toColumn: LocalDateTable_98017074-77f2-4e3b-bb2e-181be4422eb3.Date
+

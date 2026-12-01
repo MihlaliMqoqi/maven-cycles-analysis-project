@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Maaven Cycles Analysis & Reporting"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "42cf2e27-21de-4986-bf6c-20eb8ab3f527"
+  }
+}

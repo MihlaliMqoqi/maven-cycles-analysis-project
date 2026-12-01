@@ -1,0 +1,80 @@
+table 'Maven Cycles Products'
+	lineageTag: b14caa90-a608-4d7f-bef4-59c526e6404b
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a828311-34ed-42fc-81a2-b536048f01c9
+		summarizeBy: none
+		sourceColumn: Product Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Subcategory Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0682b44d-9a57-4b25-8b0f-31b3895f2f8d
+		summarizeBy: none
+		sourceColumn: Product Subcategory Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product New'
+		dataType: string
+		lineageTag: 62b69a97-e39f-414a-9468-b5f129af3777
+		summarizeBy: none
+		sourceColumn: Product New
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Cost'
+		dataType: decimal
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: 3c2dab7c-c7d0-4abf-a21c-8febb081be1e
+		summarizeBy: sum
+		sourceColumn: Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	column 'Unit Price'
+		dataType: decimal
+		formatString: "R"#,0.###############;-"R"#,0.###############;"R"#,0.###############
+		lineageTag: d05cfc36-f2e9-414d-be2d-cce2c99a0ad1
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-ZA"}
+
+	column 'Price Range'
+		dataType: string
+		lineageTag: 1322d78b-8e73-4120-a12d-c80f65743cfd
+		summarizeBy: none
+		sourceColumn: Price Range
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Maven Cycles Products' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mmqoqi\OneDrive - Securities & Trading Technology\Documents\Udemy 2\PREP\Maven+Cycles_Raw+Data+Files\Raw Data Files\mvncycprod.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",6),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Top Rows", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"ProductSubcategoryKey", Int64.Type}, {"Product_New", type text}, {"Unit_Cost", type text}, {"Unit_Price", type text}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"Unit_Cost", type number}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Changed Type2",{{"Unit_Cost", Currency.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type3",{{"ProductKey", "Product Key"}, {"ProductSubcategoryKey", "Product Subcategory Key"}, {"Product_New", "Product New"}, {"Unit_Cost", "Unit Cost"}, {"Unit_Price", "Unit Price"}}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns",{{"Unit Price", Currency.Type}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type4", "Price Range", each if [Unit Price] <= 100 then "Low" else if [Unit Price] < 1000 then "Mid" else if [Unit Price] >= 1000 then "High" else "Unclassified")
+				in
+				    #"Added Conditional Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

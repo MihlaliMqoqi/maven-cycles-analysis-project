@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a71d5e00cce9b9d30c03",
+  "displayName": "Executive View",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "ef749c2cfabe463831c2",
+    "type": "Drillthrough",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "visualInteractions": [
+    {
+      "source": "b087cf7f7b553492e7bf",
+      "target": "756c57d5fa1f6e087d73",
+      "type": "HighlightFilter"
+    }
+  ]
+}

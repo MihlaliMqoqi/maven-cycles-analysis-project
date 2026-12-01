@@ -1,0 +1,147 @@
+table 'Maven Cycles Regions'
+	lineageTag: 99d513ad-8ed8-419d-b845-f06eeb4e0943
+
+	column 'Sales Territory Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7891c4b7-b240-4d35-98d1-d38f4af8a19e
+		summarizeBy: none
+		sourceColumn: Sales Territory Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 33771ac5-a405-4897-a3dd-cb7318e59a67
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Regions","TableItemName":"Region (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Country
+		dataType: string
+		lineageTag: a4ede36b-4850-4545-90ae-90227b4aa39e
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: de30cb21-cbc5-4348-be08-c14281f0eea3
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territory Manager'
+		dataType: string
+		lineageTag: 1ee3f07e-77ed-4bce-819b-e10b92d0a958
+		summarizeBy: none
+		sourceColumn: Territory Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Email Address'
+		dataType: string
+		lineageTag: fe8ae42c-51e6-4bbb-b569-d4e780cf3a49
+		summarizeBy: none
+		sourceColumn: Email Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Maven Cycles Regions'[Region]),
+				"(Blank)",
+				'Maven Cycles Regions'[Region] IN {"Southeast",
+					"Southwest"},
+				"US South",
+				'Maven Cycles Regions'[Region]
+			)
+		lineageTag: d6ee9344-bae5-455f-bb2c-db26c6c21fa0
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Maven Cycles Regions"
+				          }
+				        },
+				        "Property": "Region"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"m","Entity":"Maven Cycles Regions"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Region"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"US South","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Region"}}],"Values":[[{"Literal":{"Value":"'Southeast'"}}],[{"Literal":{"Value":"'Southwest'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Maven Cycles Regions","TableItemName":"Region (groups) (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Region (groups) (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Maven Cycles Regions'[Region (groups)]),
+				"(Blank)",
+				'Maven Cycles Regions'[Region (groups)] IN {"Australia",
+					"Canada",
+					"France",
+					"Germany",
+					"United Kingdom"},
+				"Other",
+				'Maven Cycles Regions'[Region (groups)] IN {"Central"},
+				"US Central",
+				'Maven Cycles Regions'[Region (groups)] IN {"Northeast",
+					"Northwest"},
+				"US Noth",
+				'Maven Cycles Regions'[Region (groups)]
+			)
+		lineageTag: 2a661730-ab76-460f-8421-1ac887166a7a
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Maven Cycles Regions"
+				          }
+				        },
+				        "Property": "Region (groups)"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"m","Entity":"Maven Cycles Regions"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Region (groups)"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"Other","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Region (groups)"}}],"Values":[[{"Literal":{"Value":"'Australia'"}}],[{"Literal":{"Value":"'Canada'"}}],[{"Literal":{"Value":"'France'"}}],[{"Literal":{"Value":"'Germany'"}}],[{"Literal":{"Value":"'United Kingdom'"}}]]}}},{"DisplayName":"US Central","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Region (groups)"}}],"Values":[[{"Literal":{"Value":"'Central'"}}]]}}},{"DisplayName":"US Noth","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Region (groups)"}}],"Values":[[{"Literal":{"Value":"'Northeast'"}}],[{"Literal":{"Value":"'Northwest'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Maven Cycles Regions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mmqoqi\OneDrive - Securities & Trading Technology\Documents\Udemy 2\PREP\Maven+Cycles_Raw+Data+Files\Raw Data Files\Maven Cycles Regions.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}, {"TerritoryManager", type text}, {"EmailAddress", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"SalesTerritoryKey", "Sales Territory Key"}, {"TerritoryManager", "Territory Manager"}, {"EmailAddress", "Email Address"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

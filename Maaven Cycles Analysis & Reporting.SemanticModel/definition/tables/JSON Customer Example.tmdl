@@ -1,0 +1,61 @@
+table 'JSON Customer Example'
+	lineageTag: a87ce228-4066-426f-a3de-e1d937ba1988
+
+	column 'people.firstName'
+		dataType: string
+		lineageTag: 17aa52d6-c7a2-48ad-a52b-47490ae82703
+		summarizeBy: none
+		sourceColumn: people.firstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'people.lastName'
+		dataType: string
+		lineageTag: 46428db8-40c5-41af-a8f5-c27cb5b3a988
+		summarizeBy: none
+		sourceColumn: people.lastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'people.gender'
+		dataType: string
+		lineageTag: b273bb97-6221-4904-b185-3b9b04d8a3d2
+		summarizeBy: none
+		sourceColumn: people.gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'people.age'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f281996-028f-4c39-8863-d676792c2816
+		summarizeBy: sum
+		sourceColumn: people.age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'people.number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 75a80b68-72a1-4b0a-973c-159a16e01f27
+		summarizeBy: sum
+		sourceColumn: people.number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'JSON Customer Example' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(File.Contents("C:\Users\mmqoqi\OneDrive - Securities & Trading Technology\Documents\Udemy 2\PREP\Maven+Cycles_Raw+Data+Files\Raw Data Files\sample4.json")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded people" = Table.ExpandListColumn(#"Converted to Table", "people"),
+				    #"Expanded people1" = Table.ExpandRecordColumn(#"Expanded people", "people", {"firstName", "lastName", "gender", "age", "number"}, {"people.firstName", "people.lastName", "people.gender", "people.age", "people.number"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded people1",{{"people.firstName", type text}, {"people.lastName", type text}, {"people.gender", type text}, {"people.age", Int64.Type}, {"people.number", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

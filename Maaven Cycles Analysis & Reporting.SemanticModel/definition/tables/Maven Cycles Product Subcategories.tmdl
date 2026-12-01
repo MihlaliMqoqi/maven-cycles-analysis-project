@@ -1,0 +1,44 @@
+table 'Maven Cycles Product Subcategories'
+	lineageTag: ba0178dd-221b-4cc1-bc64-e1b6e76526e0
+
+	column 'Product Subcategory Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8210c095-01f2-430e-8e13-b0d0e9e6fa2c
+		summarizeBy: none
+		sourceColumn: Product Subcategory Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub Category'
+		dataType: string
+		lineageTag: a81f6276-e3dc-4194-8a93-592991dd619c
+		summarizeBy: none
+		sourceColumn: Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b63ce24-7867-41b9-9e77-e0951db1dabe
+		summarizeBy: none
+		sourceColumn: Product Category Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Maven Cycles Product Subcategories' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mmqoqi\OneDrive - Securities & Trading Technology\Documents\Udemy 2\PREP\Maven+Cycles_Raw+Data+Files\Raw Data Files\Maven Cycles Product Subcategories.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"SubCategory", type text}, {"ProductCategoryKey", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"ProductSubcategoryKey", "Product Subcategory Key"}, {"SubCategory", "Sub Category"}, {"ProductCategoryKey", "Product Category Key"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

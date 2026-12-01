@@ -1,0 +1,7 @@
+role 'Accessories Mngr.'
+	modelPermission: read
+
+	tablePermission 'Maven Cycles Product Categories' = [Product Category] == "Bikes"
+
+	annotation PBI_Id = 0075a7fa5b054f18b9a9983b974e8f8a
+

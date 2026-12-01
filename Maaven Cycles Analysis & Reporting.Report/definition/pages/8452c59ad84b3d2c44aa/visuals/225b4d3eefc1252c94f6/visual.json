@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "225b4d3eefc1252c94f6",
+  "position": {
+    "x": 661,
+    "y": 0,
+    "z": 1000,
+    "height": 720,
+    "width": 619,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Maven Cycles Sales"
+                    }
+                  },
+                  "Property": "Quantity_Sold (bins)"
+                }
+              },
+              "queryRef": "Maven Cycles Sales.Quantity_Sold (bins)",
+              "nativeQueryRef": "Quantity_Sold (bins)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Maven Cycles Sales"
+                        }
+                      },
+                      "Property": "Quantity_Sold"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Sum(Maven Cycles Sales.Quantity_Sold)",
+              "nativeQueryRef": "Count of Quantity_Sold"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Maven Cycles Sales"
+                      }
+                    },
+                    "Property": "Quantity_Sold"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
